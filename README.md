@@ -9,9 +9,9 @@ git submodule update --init --recursive
 
 ## Download Datasets
 
-You can download all the datasets we use in the benchmark using the [download\_all.py](/scripts/download_all.py) script we provide.
+You can download all the datasets we use in the benchmark using the [download_all.py](/scripts/download_all.py) script we provide.
 
-The [download\_all.py](/scripts/download_all.py) script will download all datasets into the correct directories **with** the specified names, concentrate multi-file datasets together into a single file, and generate any modified version of the dataset needed for tools like Presto \+ CLP.
+The [download_all.py](/scripts/download_all.py) script will download all datasets into the correct directories **with** the specified names, concentrate multi-file datasets together into a single file, and generate any modified version of the dataset needed for tools like Presto + CLP.
 
 ## Docker Environments
 
@@ -40,7 +40,7 @@ Each image corresponds to a specific engine (e.g. `clp`, `clickhouse`, `elastics
 
 Follow the instructions above to set up your virtual environment.
 
-Stay in the [Log Archival Bench](/) directory and run [scripts/benchall.py](/scripts/benchall.py). This script runs the tools \+ parameters in its "benchmarks" variable across all datasets under [data/](/data).
+Stay in the [Log Archival Bench](/) directory and run [scripts/benchall.py](/scripts/benchall.py). This script runs the tools + parameters in its "benchmarks" variable across all datasets under [data/](/data).
 
 ## Run One Engine
 
