@@ -1,0 +1,27 @@
+system_metric:
+  enable: true
+  memory:
+    ingest_polling_interval: 0.5
+    run_query_benchmark_polling_interval: 0.1
+
+container_id: clp-presto-package-dummy-bench
+hot_run_warm_up_times: 3
+related_processes: []
+queries:
+  # Query all JSON log lines containing "attr" object with "tickets" field
+  - '"attr.tickets IS NOT NULL"'
+  # Query all JSON log lines containing "id" field that equals to 22419
+  - '"id = 22419"'
+  # Query all JSON log lines containing "attr" object with a nested "message" object with a "msg"
+  # field that starts with "log_release" and a "session_name" field that is "connection"
+  - '"attr.message.msg LIKE ''log_release%'' AND attr.message.session_name = ''connection''"'
+  # Query all JSON log lines where "ctx" is "initandlisten" and either "msg" does not equal to
+  # "WiredTiger message" or "attr.message.msg" starts with "log_remove"
+  - '"ctx = ''initandlisten'' AND (msg != ''WiredTiger message'' OR attr.message.msg LIKE ''log_remove%'')"'
+  # Query all JSON log lines where "c" is "WTWRTLOG" and "attr.message.ts_sec" is greater than
+  # 1679490000
+  - '"c = ''WTWRTLOG'' AND attr.message.ts_sec > 1679490000"'
+  # Query all JSON log lines where "ctx" is "FlowControlRefresher" and "attr.numTrimmed" equals 0
+  - '"ctx = ''FlowControlRefresher'' AND attr.numTrimmed = 0"'
+  # - '"ctx: FlowControlRefresher AND attr.numTrimmed: 0"'
+

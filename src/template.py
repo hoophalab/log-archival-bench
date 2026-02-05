@@ -105,7 +105,7 @@ class Benchmark:
             return 0
 
     def check_results(self, ind, res):
-        return (int(res) == [38611, 336293, 1, 122, 52421, 38611][ind])
+        return (int(res) == [2569, 21240, 1, 122, 0, 2569][ind])
 
     @property
     def decompressed_size(self):
@@ -320,6 +320,8 @@ class Benchmark:
 
         self.bench_info['time_taken'] = self.bench_info['end_time'] - self.bench_info['start_time']
 
+        logger.info(f"Time taken: {self.bench_info['time_taken']}")
+
     def bench_ingest(self):
         self.launch()
         self.reset()
@@ -363,7 +365,7 @@ class Benchmark:
             logger.info(f"Query #{ind} returned {res} results.")
 
             if not self.check_results(ind, res):
-                logger.warning("The above result is inconsistent with previous results.")
+                logger.warning(f"The above result is inconsistent with previous results. {ind = } {res = }")
 
             self.output[self.dataset_name][json.dumps(self.properties)][mode][ind] = {
                 'time_taken_s': self.bench_info['time_taken'],

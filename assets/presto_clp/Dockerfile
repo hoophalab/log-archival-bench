@@ -1,4 +1,4 @@
-FROM presto/prestissimo-dependency:ubuntu-22.04-presto-0.293
+FROM ghcr.io/y-scope/presto/prestissimo-worker:dev
 
 # Install necessary packages
 RUN apt-get update;
